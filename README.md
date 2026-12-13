@@ -1,41 +1,18 @@
-# AFTERHOURS
+# AFTERHOURS — Your party. Your sound.
 
-**Your party. Your sound. One continuous set.**
+Multi-page DJ music discovery and party-set web app built with Next.js App Router, TypeScript, Supabase and Vercel.
 
-AFTERHOURS is a dark, DJ-console-inspired music discovery and party-set prototype.
-
-## Current implementation
-
-- Single-page static web app in `index.html`
-- Discover and Explore collections
-- Mood and genre filtering
-- Search across demo tracks and collections
-- Favorites, saved sets, and listening history stored in browser localStorage
-- DJ Studio interface with queue, transport controls, and demo crossfader UI
-- Responsive desktop and mobile layouts
-
-## Important prototype limitations
-
-- The catalogue is illustrative demo metadata, not a licensed music catalogue.
-- The player is a demo timer/interface; it does not stream the listed commercial tracks.
-- BPM sync, EQ and beat-matched crossfading are not implemented as real audio processing.
-- Supabase authentication, database persistence, and Storage are not connected yet.
-- Do not upload or distribute copyrighted audio without the necessary rights.
+## Pages
+Discover /, Explore /explore, Room Setter /room, Collections /sets and /sets/[id], Search /search, Favorites /favorites, History /history, DJ Studio /studio, Set Builder /builder, Login /login, Profile /profile, Admin /admin.
 
 ## Run locally
+Install Node.js, run npm install, copy .env.example to .env.local, fill the Supabase URL and publishable key, then run npm run dev.
 
-Open `index.html` in a browser, or serve this folder with any static web server.
+## Supabase
+Run supabase/schema.sql in Supabase SQL Editor. Assign the first admin using the privileged SQL statement at the end of that file. Never expose a service-role key in browser code or commit secrets.
 
-## Supabase integration (next step)
-
-The current frontend does not call Supabase. To connect it safely:
-
-1. Create database tables and Row Level Security policies for profiles, playlists/sets, favorites, and track metadata.
-2. Add the Supabase client using the project URL and publishable/anon key as public frontend environment variables.
-3. Keep the service-role/secret key server-side only.
-4. Replace localStorage persistence with authenticated Supabase queries.
-5. Store only audio that you own or are licensed to distribute in Supabase Storage.
+## Product status
+Room matching currently uses curated demo rules. The sample catalogue is metadata only and does not contain licensed playable audio. The global player is currently a UI shell; real audio playback, crossfading, BPM detection, beat-grid matching and EQ require authorized audio sources and a dedicated audio engine. Favorites/history database reads and login/signup are wired, but write flows and custom-set persistence still need completion. Admin draft publishing is a starter workflow, not a complete content-management system.
 
 ## Deployment
-
-This is a static HTML app and can be hosted by Vercel with the repository root as the project root.
+Vercel build command: npm run build. Framework: Next.js. Production branch: main.
