@@ -202,3 +202,43 @@ for select to authenticated using (bucket_id = 'licensed-audio' and public.is_ad
 -- After signing up, assign the first admin manually in SQL Editor:
 -- update public.profiles set role = 'admin'
 -- where id = (select id from auth.users where email = 'YOUR_EMAIL');
+
+
+-- AFTERHOURS segment-aware licensed audio library
+alter table public.tracks
+  add column if not exists language text,
+  add column if not exists segment_start_seconds integer not null default 0,
+  add column if not exists segment_end_seconds integer;
+
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'tracks_segment_start_nonnegative') then
+    alter table public.tracks add constraint tracks_segment_start_nonnegative check (segment_start_seconds >= 0);
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'tracks_segment_end_after_start') then
+    alter table public.tracks add constraint tracks_segment_end_after_start
+      check (segment_end_seconds is null or segment_end_seconds > segment_start_seconds);
+  end if;
+end $$;
+
+-- Published catalogue audio is intentionally public so the browser audio element can stream it.
+-- Only administrators can upload, replace or delete files.
+update storage.buckets set public = true where id = 'licensed-audio';
+
+drop policy if exists "admins upload licensed audio" on storage.objects;
+create policy "admins upload licensed audio" on storage.objects
+for insert to authenticated
+with check (bucket_id = 'licensed-audio' and public.is_admin());
+
+drop policy if exists "admins update licensed audio" on storage.objects;
+create policy "admins update licensed audio" on storage.objects
+for update to authenticated
+using (bucket_id = 'licensed-audio' and public.is_admin())
+with check (bucket_id = 'licensed-audio' and public.is_admin());
+
+drop policy if exists "admins delete licensed audio" on storage.objects;
+create policy "admins delete licensed audio" on storage.objects
+for delete to authenticated
+using (bucket_id = 'licensed-audio' and public.is_admin());
+
+create index if not exists idx_tracks_language_mood on public.tracks (language, mood) where is_published = true;
