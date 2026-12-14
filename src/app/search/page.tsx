@@ -1,7 +1,14 @@
-import AudioLibrarySearch from "@/components/YouTubeSearch";
+import YouTubeSearch from "@/components/YouTubeSearch";
+
 export default function Search() {
-  return <>
-    <div className="page-title"><span className="eyebrow">THE AFTERHOURS LIBRARY</span><h1>Find your track.</h1><p>Search the curated, licensed audio catalogue and play its saved DJ segment.</p></div>
-    <AudioLibrarySearch/>
-  </>;
+  return (
+    <>
+      <div className="page-title">
+        <span className="eyebrow">YOUTUBE SEARCH</span>
+        <h1>Find your sound.</h1>
+        <p>Search YouTube for songs, artists, DJ sets and mixes. Play videos right here in AFTERHOURS.</p>
+      </div>
+      <YouTubeSearch />
+    </>
+  );
 }
