@@ -1,1 +1,7 @@
-import YouTubeSearch from "@/components/YouTubeSearch";import {Suspense} from "react";export default function Search(){return <><div className="page-title"><span className="eyebrow">THE SOUND SEARCH</span><h1>Find that track.</h1><p>Search songs, artists and sounds. Preview results in the persistent player.</p></div><Suspense fallback={<div className="empty-state">Loading search…</div>}><YouTubeSearch/></Suspense></>}
+import AudioLibrarySearch from "@/components/YouTubeSearch";
+export default function Search() {
+  return <>
+    <div className="page-title"><span className="eyebrow">THE AFTERHOURS LIBRARY</span><h1>Find your track.</h1><p>Search the curated, licensed audio catalogue and play its saved DJ segment.</p></div>
+    <AudioLibrarySearch/>
+  </>;
+}
