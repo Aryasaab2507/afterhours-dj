@@ -43,3 +43,73 @@ body{background:#0d0c10;color:#f6f4f7}
 .app-shell{background:#0d0c10}.sidebar{background:#0a090d;border-right:1px solid #29242e}.brand{font-weight:800;letter-spacing:2px}.brand-mark{background:linear-gradient(145deg,#e5c8e8,#a878ad);color:#201525;border-radius:9px}.nav-caption,.eyebrow,.nav-caption{color:#a992b5;letter-spacing:1.7px}.nav-link{border-radius:9px;margin:3px 8px;padding:12px 13px;color:#aaa4ae;font-size:12px;transition:.18s}.nav-link:hover{background:#1c1820;color:#fff}.nav-link.active{background:#28202e;color:#f4e8f6;box-shadow:inset 2px 0 #d7b5e4}.side-promo{background:linear-gradient(145deg,#211a28,#151219);border:1px solid #3a2d40;border-radius:15px}.side-promo p{color:#c7bdcc}.topbar{background:#0d0c10ed;border-bottom:1px solid #28242d;backdrop-filter:blur(18px)}.crumb{font:9px 'DM Mono';letter-spacing:1.5px;color:#c8b8d0}.search-box{background:#19171d;border:1px solid #332e38;border-radius:999px}.search-box input{color:#f6f4f7}.user-chip{border:1px solid #39323e;border-radius:999px;color:#ddd5e0}
 .page-content{max-width:1440px}.page-title{margin:7px 0 26px}.page-title h1{font-size:clamp(32px,4vw,48px);letter-spacing:-2px;line-height:1.05;color:#f7f4f8}.page-title p{color:#aaa3af;font-size:12px;line-height:1.7}.page-title .eyebrow{font:9px 'DM Mono';color:#c7a9d3}.panel{background:linear-gradient(145deg,#1a171f,#131117)!important;border:1px solid #332d39!important;border-radius:17px!important;box-shadow:0 16px 40px #0002}.section-heading h2,.panel h2,.panel h3{color:#f7f4f8;letter-spacing:-.5px}.section-heading p{color:#a59eaa}.field{margin:18px 0}.field label{font:8px 'DM Mono';letter-spacing:1.4px;color:#bda7c8}.field input:not([type=range]),.field select,.field textarea,.panel input:not([type=range]),.panel select{background:#0e0d12;border:1px solid #3a3340;border-radius:10px;color:#f6f4f7;padding:12px 13px;outline:none}.field input:focus,.field select:focus,.panel input:focus{border-color:#a987b8;box-shadow:0 0 0 3px #bd9ac51a}.pill{background:#1c1921;border:1px solid #39323f;color:#c5bdc9;border-radius:999px;padding:8px 13px;font-size:10px;transition:.18s}.pill:hover{border-color:#92739d;color:#fff}.pill.active{background:#e2cbe9;color:#241829;border-color:#e2cbe9;font-weight:700}.btn{border-radius:999px;font-size:11px;font-weight:700}.btn-primary{background:#e5d2eb;color:#24182a;border:1px solid #e5d2eb}.btn-primary:hover{background:#f3e8f6}.btn-outline{border:1px solid #5b4a62;color:#eee3f1;background:transparent}.btn-light{background:#eee3f1;color:#24182a}.text-link{color:#d8bce2}.notice,.empty-state{background:#19151e;border:1px solid #3c3044;border-radius:13px;color:#c9bdcf;padding:16px}.fine-print{color:#88818e;font-size:9px;line-height:1.7}.collection-grid{gap:15px}.collection-card{background:#17151b;border:1px solid #302b35;border-radius:14px;padding:10px;transition:.2s}.collection-card:hover{border-color:#725c7b;transform:translateY(-3px)}.collection-card b{display:block;color:#f6f2f7;font-size:13px;margin:11px 3px 5px}.collection-card p{color:#a8a0ad;font-size:10px;line-height:1.6;margin:4px 3px}.collection-card small{color:#b69bc2;font:8px 'DM Mono';letter-spacing:1px;margin:4px}.collection-art{border-radius:9px;overflow:hidden}.track-row,.builder-track{border-bottom:1px solid #2d2832;padding:12px 8px}.track-meta b,.builder-track b{color:#f5f1f6}.track-meta small,.builder-track small{color:#a39ba8}.track-tag{background:#241e2a;color:#d6b9e1;border:1px solid #46364e;border-radius:30px;padding:6px 9px;font:8px 'DM Mono'}.track-thumb,.track-num{color:#d3b4df}.favorite-card{background:#17151b;border:1px solid #302b35;border-radius:13px}.favorite-card b{color:#f5f1f6}.favorite-card small{color:#a69eaa}.empty-library{background:linear-gradient(145deg,#201927,#141118);border:1px solid #403247;border-radius:17px}.empty-library h3{color:#f7f4f8}.empty-library p{color:#aaa2af}.builder-layout{gap:17px}.builder-side{position:sticky;top:90px;align-self:start}.saved-set-row{border-bottom:1px solid #332d38;padding:10px 0}.saved-set-row b{color:#eee7f0}.saved-set-row small{color:#99919f}.form-grid{gap:16px}.player-bar{background:#111015f5;border-top:1px solid #39313e;box-shadow:0 -10px 30px #0003;backdrop-filter:blur(18px)}.player-art{background:linear-gradient(145deg,#e3c0e4,#a76e9e);color:#241829;border-radius:8px}.player-track b{color:#f6f2f7}.player-track small{color:#a59daa}.player-controls button{color:#d6c6dc}.player-controls button:hover{color:#fff}.player-video{border:1px solid #45394a;border-radius:8px}.player-empty{color:#9d94a2}.player-empty span{background:#d7ff75}.site-footer{border-color:#302b35}
 @media(max-width:720px){.page-title h1{font-size:34px;letter-spacing:-1.5px}.page-title{margin-bottom:20px}.panel{padding:16px!important}.builder-side{position:static}.favorite-grid{grid-template-columns:1fr}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{gap:9px}.crumb{display:none}.search-box{flex:1}.user-chip span{display:none}}
+
+
+/* AFTERHOURS licensed audio player + curated library */
+.audio-player-bar{height:88px;grid-template-columns:minmax(190px,1fr) minmax(260px,1.15fr) minmax(125px,.55fr);gap:20px;padding:10px 22px;z-index:30}
+.audio-player-bar audio{display:none}
+.audio-player-track{min-width:0;display:flex;align-items:center;gap:11px}
+.audio-player-art{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#27212c}
+.audio-player-meta{min-width:0}
+.audio-player-meta b,.audio-player-meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.audio-player-meta b{font-size:11px}
+.audio-player-meta small{font-size:9px;color:#a59daa;margin-top:5px}
+.audio-player-center{min-width:0;display:grid;gap:7px}
+.audio-player-controls{display:flex;justify-content:center;align-items:center;gap:18px}
+.audio-player-controls button,.audio-player-extra button{border:0;background:transparent;color:#c9c1ce;display:grid;place-items:center;padding:4px;cursor:pointer}
+.audio-player-controls button:hover,.audio-player-extra button:hover{color:#fff}
+.audio-player-controls .audio-main-play{width:31px;height:31px;border-radius:50%;background:#e5d2eb;color:#211827}
+.audio-progress-row{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:8px;align-items:center;color:#a49daa;font:8px 'DM Mono'}
+.audio-progress-row input,.audio-player-extra input{width:100%;accent-color:#d7ff75;cursor:pointer}
+.audio-player-extra{display:flex;align-items:center;gap:9px;color:#aaa2ae}
+.audio-player-extra input{max-width:75px}
+.audio-approve-bar{position:sticky;bottom:88px;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:15px;margin:20px 0 0;padding:14px 17px;border:1px solid #4a3c52;border-radius:15px;background:#17131df2;backdrop-filter:blur(15px)}
+.audio-approve-bar b,.audio-approve-bar small{display:block}
+.audio-approve-bar b{font-size:11px}.audio-approve-bar small{font-size:9px;color:#a69dab;margin-top:4px}
+.audio-approve-bar .btn{display:inline-flex;align-items:center;gap:8px}
+.audio-approve-bar button:disabled{opacity:.45;cursor:not-allowed}
+.studio-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:17px;padding:20px!important}
+.studio-toolbar h2{font-size:22px;margin:8px 0 5px}.studio-toolbar p{font-size:10px;color:#a49daa;margin:0}
+.studio-approved{width:66px;height:66px;border-radius:50%;border:1px solid #8f7b99;display:grid;place-content:center;text-align:center;flex-shrink:0}
+.studio-approved strong{font-size:21px;line-height:1;color:#e8d9ed}.studio-approved span{font:7px 'DM Mono';color:#a69aaa;margin-top:5px}
+.audio-library-tools{display:flex;gap:10px;margin-bottom:14px}
+.audio-library-search{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0 13px;border:1px solid #39323f;border-radius:11px;background:#100e14;color:#aaa}
+.audio-library-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;padding:12px 0;font-size:11px}
+.audio-library-tools select{min-width:125px;background:#100e14;border:1px solid #39323f;border-radius:11px;color:#eee;padding:0 12px}
+.audio-track-list{border:1px solid #302b35;border-radius:15px;overflow:hidden;background:#131117}
+.audio-track{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #29242e;transition:background .15s}
+.audio-track:last-child{border-bottom:0}.audio-track.selected{background:#211b27}
+.audio-track-check{width:23px;height:23px;display:grid;place-items:center;flex-shrink:0;border:1px solid #62556a;border-radius:7px;background:transparent;color:#211827;cursor:pointer}
+.audio-track-check.checked{background:#d7ff75;border-color:#d7ff75}
+.audio-track-cover{width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.audio-cover-placeholder,.audio-search-placeholder{display:grid;place-items:center;background:linear-gradient(145deg,#654b72,#292132);color:#e4c9ed}
+.audio-track-info{flex:1;min-width:0;display:grid;gap:4px}
+.audio-track-info b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-track-info small{font-size:9px;color:#aaa1ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-track-info span{display:flex;align-items:center;gap:5px;font:8px 'DM Mono';color:#b99dc6}
+.audio-track-index{font:9px 'DM Mono';color:#766d7b}
+.audio-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.audio-search-card{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid #302b35;border-radius:12px;background:#151219;min-width:0}
+.audio-search-card>img,.audio-search-placeholder{width:58px;height:58px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.audio-search-info{flex:1;min-width:0;display:grid;gap:5px}
+.audio-search-info b{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-search-info small{font-size:8px;color:#aaa1ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-search-info span{display:flex;align-items:center;gap:4px;font:8px 'DM Mono';color:#b99dc6}
+.audio-search-play{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:#e5d2eb;color:#241829;cursor:pointer;flex-shrink:0}
+.admin-audio-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:16px;align-items:start}
+.admin-audio-form{padding:22px!important}.admin-audio-form .section-heading{margin-bottom:18px}
+.admin-audio-form .section-heading p{font-size:9px}
+.admin-audio-form input[type=file]{width:100%;font-size:10px}
+.admin-audio-form .field small{display:block;color:#8f8794;font-size:8px;margin-top:6px;line-height:1.6}
+.admin-audio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
+.admin-segment-box{padding:13px 15px;border:1px solid #46374e;border-radius:12px;background:#17131c;margin:16px 0}
+.admin-segment-box>b{font:8px 'DM Mono';letter-spacing:1.2px;color:#d7b5e4}
+.admin-segment-box>p{font-size:9px;color:#a49daa;margin:6px 0 0}
+.admin-publish-toggle{display:flex;align-items:center;gap:9px;color:#c9c0ce;font-size:10px;margin:16px 0}
+.admin-publish-toggle input{accent-color:#d7ff75}
+.admin-audio-form>.btn{display:inline-flex;align-items:center;gap:8px}
+.admin-audio-note h3{font-size:19px;margin:12px 0}
+.admin-audio-note p,.admin-audio-note li{font-size:10px;line-height:1.8;color:#aaa2ad}
+.admin-audio-note ul{padding-left:18px;margin:15px 0}
+@media(max-width:900px){.audio-player-bar{grid-template-columns:minmax(150px,1fr) minmax(210px,1.1fr) 110px;gap:10px;padding:9px 13px}.admin-audio-layout{grid-template-columns:1fr}}
+@media(max-width:720px){.audio-player-bar{height:92px;grid-template-columns:minmax(0,1fr) minmax(130px,1fr);gap:8px;padding:8px 10px}.audio-player-art{width:40px;height:40px}.audio-player-controls{gap:12px}.audio-player-controls .audio-main-play{width:28px;height:28px}.audio-player-extra{grid-column:2;justify-content:flex-end;gap:7px}.audio-player-extra input{max-width:55px}.audio-progress-row{grid-template-columns:27px minmax(0,1fr) 27px;gap:5px;font-size:7px}.audio-player-meta b{font-size:9px}.audio-player-meta small{font-size:8px}.audio-approve-bar{bottom:92px;padding:11px}.audio-approve-bar .btn{font-size:9px;padding:10px 12px}.audio-track{gap:8px;padding:10px}.audio-track-cover{width:42px;height:42px}.audio-track-info b{font-size:10px}.audio-track-info small{font-size:8px}.audio-track-info span{font-size:7px}.audio-track-index{display:none}.audio-search-results{grid-template-columns:1fr}.audio-library-tools select{min-width:95px;font-size:10px}.studio-toolbar{padding:15px!important}.admin-audio-grid{grid-template-columns:1fr}.admin-audio-form{padding:16px!important}}
