@@ -1,26 +1,56 @@
 import Link from "next/link";
-import {ArrowRight,ArrowUpRight,Play,Radio,Headphones,ChevronRight,Sparkles,Disc3} from "lucide-react";
-import {playlists} from "@/lib/catalog";
+import { ArrowRight, ArrowUpRight, Play, Headphones, Disc3, Music2, Sparkles } from "lucide-react";
+import { playlists } from "@/lib/catalog";
 import YouTubeSearch from "@/components/YouTubeSearch";
 
-const moods=[["Wedding","Baraat to afterparty","💍"],["House party","Big hooks. No skips.","🔥"],["Club night","Turn it all the way up.","🪩"],["Late night","For the ones still awake.","🌙"],["Road trip","Windows down, volume up.","🚘"]];
-const mixes=[{name:"Punjabi Heat",meta:"BHANGRA · HIP-HOP · POP",tone:"mix-art-one",tag:"THE CROWD PLEASER"},{name:"Bollywood After Dark",meta:"HINDI · THROWBACKS · NEW",tone:"mix-art-two",tag:"AFTER HOURS FAVOURITE"},{name:"The Wedding Run",meta:"DANCE FLOOR · BIG MOMENTS",tone:"mix-art-three",tag:"MADE FOR THE BIG DAY"}];
-export default function Home(){return <div className="ah-home">
-<section className="ah-hero">
- <div className="ah-hero-copy"><div className="ah-overline"><span className="ah-live"/> THE SOUND OF YOUR NIGHT</div>
- <h1>Every room<br/>has a <i>rhythm.</i></h1>
- <p>Tell us who's here, what you're celebrating and how it should feel. We'll help you find the sound of the night.</p>
- <div className="ah-hero-actions"><Link href="/room" className="ah-btn ah-btn-light"><Sparkles size={16}/> Create your mix <ArrowUpRight size={16}/></Link><Link href="/explore" className="ah-btn ah-btn-ghost"><Play size={15}/> Explore music</Link></div>
- <div className="ah-hero-note"><span><Radio size={14}/> BUILT AROUND YOUR ROOM</span><span><Headphones size={14}/> YOUR SOUND, YOUR RULES</span></div></div>
- <div className="ah-hero-visual"><div className="ah-orbit ah-orbit-a"/><div className="ah-orbit ah-orbit-b"/><div className="ah-disc"><div className="ah-disc-label"><span>AH</span><small>AFTERHOURS</small></div></div><div className="ah-floating ah-floating-top"><span className="ah-live"/> LIVE THE MOMENT</div><div className="ah-floating ah-floating-bottom">HINDI&nbsp; · &nbsp;PUNJABI&nbsp; · &nbsp;GLOBAL</div><div className="ah-track-peek"><div className="ah-track-cover">♫</div><div><b>One more song.</b><small>And then one more.</small></div><Play size={15}/></div></div>
- <div className="ah-hero-footer"><span>01 — YOUR NIGHT STARTS HERE</span><span>SCROLL TO DISCOVER ↓</span></div>
-</section>
-<section className="ah-section"><div className="ah-section-head"><div><span className="ah-label">START WITH THE VIBE</span><h2>What's the occasion?</h2><p>Pick the room. We'll take it from there.</p></div><Link href="/room" className="ah-inline-link">Open room setter <ArrowUpRight size={15}/></Link></div>
-<div className="ah-mood-row">{moods.map(([name,desc,emoji],i)=><Link key={name} href={"/room?occasion="+encodeURIComponent(name)} className="ah-mood"><span className="ah-mood-num">0{i+1}</span><span className="ah-mood-emoji">{emoji}</span><b>{name}</b><small>{desc}</small><ArrowUpRight className="ah-mood-arrow" size={15}/></Link>)}</div></section>
-<section className="ah-section"><div className="ah-section-head"><div><span className="ah-label">PICKED FOR THE MOMENT</span><h2>Press play on a feeling.</h2><p>Hand-picked starting points for whatever the night brings.</p></div><Link href="/sets" className="ah-inline-link">All collections <ArrowUpRight size={15}/></Link></div>
-<div className="ah-mix-grid">{mixes.map((m,i)=><Link key={m.name} href="/sets" className={"ah-mix-card "+m.tone}><div className="ah-mix-art"><span className="ah-mix-tag">{m.tag}</span><span className="ah-mix-glyph">{i===0?"✳":i===1?"◉":"✺"}</span><span className="ah-mix-play"><Play size={18} fill="currentColor"/></span><span className="ah-mix-number">0{i+1}</span></div><div className="ah-mix-info"><small>{m.meta}</small><b>{m.name}</b><span>Explore mix <ArrowUpRight size={13}/></span></div></Link>)}</div></section>
-<section className="ah-section ah-curated"><div className="ah-section-head"><div><span className="ah-label">AFTERHOURS SELECTS</span><h2>Made for your repeat button.</h2></div><Link href="/sets" className="ah-inline-link">Browse all <ArrowUpRight size={15}/></Link></div><div className="ah-curated-grid">{playlists.slice(0,4).map((p,i)=><Link key={p.id} href={"/sets/"+p.id} className="ah-curated-card"><div className={"ah-curated-art ah-curated-"+i} style={{background:p.gradient}}><span>AFTERHOURS SELECTS</span><b>{String(i+1).padStart(2,"0")}</b><i>♫</i></div><small>{p.genre.toUpperCase()} · {p.mood.toUpperCase()}</small><strong>{p.title}</strong><p>{p.description}</p></Link>)}</div></section>
-<section className="ah-section ah-search-section"><div><span className="ah-label">GOT A SONG IN MIND?</span><h2>Find that feeling.</h2><p>Search your curated audio library and play saved DJ segments.</p></div><YouTubeSearch/></section>
-<section className="ah-closer"><div className="ah-closer-icon"><Disc3 size={28}/></div><div><span className="ah-label">DON'T LET THE MOMENT DROP</span><h2>Build a night worth replaying.</h2><p>Shape the order. Save your set. Bring the energy back anytime.</p></div><Link href="/builder" className="ah-btn ah-btn-light">Build your set <ArrowRight size={16}/></Link></section>
-<footer className="ah-footer"><Link href="/" className="brand"><span className="brand-mark">A.</span> AFTERHOURS</Link><span>YOUR PARTY. YOUR SOUND. ONE CONTINUOUS SET.</span><div><Link href="/login">Account</Link><Link href="/studio">DJ Studio</Link></div></footer>
-</div>}
+const moods = [
+  { name: "Bollywood", note: "The songs everyone knows", count: "01", tone: "mood-warm" },
+  { name: "Punjabi", note: "Big beats, bigger energy", count: "02", tone: "mood-plum" },
+  { name: "House & EDM", note: "For the late-night floor", count: "03", tone: "mood-blue" },
+  { name: "Slow evenings", note: "Let the night breathe", count: "04", tone: "mood-olive" },
+];
+const features = [
+  { title: "The Afterhours Edit", genre: "HINDI · POP · PARTY", desc: "A considered mix for nights that run long.", tone: "edit-one", number: "01" },
+  { title: "Punjab, After Dark", genre: "PUNJABI · HIP-HOP", desc: "Heavy bass, familiar hooks, no dull moments.", tone: "edit-two", number: "02" },
+  { title: "Golden Hour", genre: "CHILL · HOUSE · GLOBAL", desc: "The soundtrack to taking the long way home.", tone: "edit-three", number: "03" },
+];
+
+export default function Home() {
+  return <div className="classy-home">
+    <section className="classy-hero">
+      <div className="classy-hero-copy">
+        <span className="classy-eyebrow"><i/> THE ART OF A GOOD NIGHT</span>
+        <h1>Good music.<br/><em>Better</em> memories.</h1>
+        <p>For the first song, the last dance, and everything in between. Find your sound and let the night unfold.</p>
+        <div className="classy-actions">
+          <Link href="/explore" className="classy-button">Explore music <ArrowUpRight size={16}/></Link>
+          <Link href="/room" className="classy-text-link"><Sparkles size={15}/> Create your room</Link>
+        </div>
+        <div className="classy-hero-foot"><span>CURATED FOR THE MOMENT</span><span>EST. AFTER DARK&nbsp; · &nbsp;2026</span></div>
+      </div>
+      <div className="classy-hero-art" aria-hidden="true">
+        <div className="classy-photo-glow"/>
+        <div className="classy-vinyl"><div className="classy-vinyl-label">AH<small>AFTERHOURS</small></div></div>
+        <span className="classy-art-caption">SIDE A — THE NIGHT IS YOURS</span>
+      </div>
+    </section>
+
+    <section className="classy-section">
+      <div className="classy-section-heading"><div><span className="classy-kicker">FIND YOUR FREQUENCY</span><h2>What are we in the mood for?</h2></div><Link href="/explore">Explore all <ArrowUpRight size={14}/></Link></div>
+      <div className="classy-moods">{moods.map(m => <Link href="/explore" className={"classy-mood "+m.tone} key={m.name}><span>{m.count}</span><div><b>{m.name}</b><small>{m.note}</small></div><ArrowUpRight size={16}/></Link>)}</div>
+    </section>
+
+    <section className="classy-section">
+      <div className="classy-section-heading"><div><span className="classy-kicker">THE EDIT — NO. 01</span><h2>Made for after hours.</h2><p>Thoughtful selections for wherever the evening takes you.</p></div><Link href="/sets">All collections <ArrowUpRight size={14}/></Link></div>
+      <div className="classy-edits">{features.map((f,i)=><Link href="/sets" className="classy-edit-card" key={f.title}><div className={"classy-edit-art "+f.tone}><span>AFTERHOURS SELECTS</span><b>{f.number}</b><div className="classy-edit-disc">♫</div><i><Play size={17} fill="currentColor"/></i></div><div className="classy-edit-meta"><small>{f.genre}</small><h3>{f.title}</h3><p>{f.desc}</p></div></Link>)}</div>
+    </section>
+
+    <section className="classy-section classy-library">
+      <div className="classy-section-heading"><div><span className="classy-kicker">FROM THE WORLD WIDE JUKEBOX</span><h2>Find the song.</h2><p>Search YouTube and play your discovery right here.</p></div><span className="classy-youtube">YOUTUBE</span></div>
+      <YouTubeSearch/>
+    </section>
+
+    <section className="classy-closing"><div><span className="classy-kicker">MAKE IT A NIGHT TO REMEMBER</span><h2>Every great night<br/>deserves a soundtrack.</h2></div><Link href="/builder" className="classy-button">Build your set <ArrowRight size={16}/></Link></section>
+    <footer className="classy-footer"><Link href="/" className="classy-wordmark">AFTERHOURS<span>®</span></Link><small>YOUR PARTY. YOUR SOUND. ONE CONTINUOUS SET.</small><div><Link href="/studio">DJ Studio</Link><Link href="/profile">Account</Link></div></footer>
+  </div>;
+}
